@@ -1,0 +1,15 @@
+build/
+.vscode/
+*.o
+*.exe
+*.out
+*.obj
+*.dll
+
+images/output/
+
+CMakeFiles/
+CMakeCache.txt
+Makefile
+
+.idea/
