@@ -1,9 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(
-    GPUImageEngine
-    LANGUAGES CXX CUDA
-)
+project(GPUImageEngine LANGUAGES CXX CUDA)
 
 set(CMAKE_CXX_STANDARD 17)
 
@@ -14,16 +11,12 @@ include_directories(
     ${OpenCV_INCLUDE_DIRS}
 )
 
-file(
-    GLOB SOURCES
-    src/*.cpp
-    src/cpu/*.cpp
-    src/cuda/*.cu
-)
-
 add_executable(
     gpu_image_engine
-    ${SOURCES}
+    src/main.cpp
+    src/image_processor.cpp
+    src/cpu/grayscale_cpu.cpp
+    src/cuda/grayscale_kernel.cu
 )
 
 target_link_libraries(
@@ -33,6 +26,5 @@ target_link_libraries(
 
 set_target_properties(
     gpu_image_engine
-    PROPERTIES
-    CUDA_SEPARABLE_COMPILATION ON
+    PROPERTIES CUDA_SEPARABLE_COMPILATION ON
 )

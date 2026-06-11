@@ -1,39 +1,53 @@
 # GPU Image Engine
 
-High-performance CUDA accelerated image processing framework.
+GPU accelerated image processing engine built with CUDA and C++.
+
+Author: Kartik Chaudhary
+
+## Overview
+
+This project showcases GPU-accelerated grayscale image conversion using CUDA and OpenCV. It includes both CPU and GPU implementations, along with image loading, processing, and file export.
 
 ## Features
 
-- GPU grayscale conversion
-- Gaussian blur
-- Edge detection
-- CPU vs GPU benchmark
-- OpenCV support
-- CUDA kernel acceleration
+- CPU grayscale conversion
+- GPU grayscale conversion using CUDA kernels
+- OpenCV image loading and saving
+- Host ↔ Device memory transfer
+- Export processed images to JPEG
 
----
+## Requirements
 
-## Build
+- CUDA Toolkit
+- OpenCV
+- CMake
+- C++17 compatible compiler
+
+## Build Instructions
 
 ```bash
 mkdir build
 cd build
-
 cmake ..
 cmake --build .
 ```
 
-Run:
+## Run
 
 ```bash
 ./gpu_image_engine
 ```
 
----
+## Expected Output
 
-## Dependencies
+```plaintext
+cpu_output.jpg
+gpu_output.jpg
+```
 
-- CUDA Toolkit
-- OpenCV
-- CMake
-- C++17
+## Notes
+
+- Make sure CUDA and OpenCV are installed and configured correctly.
+- Update CMake settings if OpenCV is installed in a custom location.
+
+Please feel free to use the code ^ ^

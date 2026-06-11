@@ -1,15 +1,35 @@
+# Build directories
 build/
-.vscode/
-*.o
-*.exe
-*.out
-*.obj
-*.dll
-
-images/output/
-
 CMakeFiles/
-CMakeCache.txt
-Makefile
 
+# CMake generated files
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# IDE/project settings
+.vscode/
 .idea/
+
+# Build artifacts
+Makefile
+*.a
+*.dll
+*.exe
+*.lib
+*.o
+*.obj
+*.out
+*.so
+
+# GPU/CUDA artifacts
+*.cubin
+*.fatbin
+*.gpu
+*.ptx
+
+# Logs and outputs
+*.log
+cpu_output.jpg
+gpu_output.jpg
+images/output/

@@ -2,52 +2,19 @@
 
 #include <iostream>
 
-int main(){
+int main() {
+    cv::Mat image = cv::imread("../images/input.jpg");
+    if (image.empty()) {
+        std::cout << "Image not found\n";
+        return 1;
+    }
 
-std::string imagePath =
-"../images/input.jpg";
+    cv::Mat cpu = ImageProcessor::grayscaleCPU(image);
+    cv::Mat gpu = ImageProcessor::grayscaleGPU(image);
 
-cv::Mat image =
-cv::imread(
-imagePath
-);
+    cv::imwrite("cpu_output.jpg", cpu);
+    cv::imwrite("gpu_output.jpg", gpu);
 
-if(
-image.empty()
-){
-
-std::cout
-<<
-"Image not found\n";
-
-return 0;
-
-}
-
-auto cpu =
-ImageProcessor
-::grayscaleCPU(
-image
-);
-
-auto gpu =
-ImageProcessor
-::grayscaleGPU(
-image
-);
-
-cv::imwrite(
-"../images/output/cpu.jpg",
-cpu
-);
-
-cv::imwrite(
-"../images/output/gpu.jpg",
-gpu
-);
-
-std::cout
-<<
-"Completed\n";
-
+    std::cout << "Finished\n";
+    return 0;
 }

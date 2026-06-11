@@ -3,16 +3,16 @@
 
 #include <opencv2/opencv.hpp>
 
-class ImageProcessor {
+class ImageProcessor{
 
 public:
 
-static cv::Mat grayscaleGPU(
-        const cv::Mat& input
+static cv::Mat grayscaleCPU(
+const cv::Mat& input
 );
 
-static cv::Mat grayscaleCPU(
-        const cv::Mat& input
+static cv::Mat grayscaleGPU(
+const cv::Mat& input
 );
 
 };

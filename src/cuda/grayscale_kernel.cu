@@ -14,58 +14,16 @@ int height
 
 ){
 
-int x =
-blockIdx.x
-*
-blockDim.x
-+
-threadIdx.x;
+int x = blockIdx.x * blockDim.x + threadIdx.x;
+    int y = blockIdx.y * blockDim.y + threadIdx.y;
 
-int y =
-blockIdx.y
-*
-blockDim.y
-+
-threadIdx.y;
+    if (x >= width || y >= height) {
+        return;
+    }
 
-if(
-x>=width
-||
-y>=height
-)
-return;
-
-int idx =
-(
-y
-*
-width
-+
-x
-)
-*
-3;
-
-unsigned char gray=
-
-(
-input[idx]
-+
-input[idx+1]
-+
-input[idx+2]
-)
-/3;
-
-output[
-y
-*
-width
-+
-x
-]
-=
-gray;
+    int idx = (y * width + x) * 3;
+    unsigned char gray = (input[idx] + input[idx + 1] + input[idx + 2]) / 3;
+    output[y * width + x] = gray;
 
 }
 
