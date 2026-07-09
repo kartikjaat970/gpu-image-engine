@@ -1,1 +1,1 @@
-#include "../include/image_processor.hpp"
+#include "image_processor.hpp"

@@ -1,20 +1,35 @@
-#include "../include/image_processor.hpp"
-
+#include "image_processor.hpp"
+#include <opencv2/opencv.hpp>
 #include <iostream>
 
+using namespace cv;
+
+static bool saveImage(const std::string &path, const Mat &img) {
+	if (img.empty()) return false;
+	return imwrite(path, img);
+}
+
 int main() {
-    cv::Mat image = cv::imread("../images/input.jpg");
-    if (image.empty()) {
-        std::cout << "Image not found\n";
-        return 1;
-    }
+	const std::string inputPath = "../images/input.jpg";
 
-    cv::Mat cpu = ImageProcessor::grayscaleCPU(image);
-    cv::Mat gpu = ImageProcessor::grayscaleGPU(image);
+	Mat image = imread(inputPath);
+	if (image.empty()) {
+		std::cerr << "Missing input image: " << inputPath << '\n';
+		return 1;
+	}
 
-    cv::imwrite("cpu_output.jpg", cpu);
-    cv::imwrite("gpu_output.jpg", gpu);
+	Mat cpu = ImageProcessor::grayscaleCPU(image);
+	Mat gpu = ImageProcessor::grayscaleGPU(image);
 
-    std::cout << "Finished\n";
-    return 0;
+	if (!saveImage("cpu_output.jpg", cpu)) {
+		std::cerr << "Failed to write cpu_output.jpg\n";
+		return 2;
+	}
+	if (!saveImage("gpu_output.jpg", gpu)) {
+		std::cerr << "Failed to write gpu_output.jpg\n";
+		return 3;
+	}
+
+	std::cout << "Finished\n";
+	return 0;
 }
